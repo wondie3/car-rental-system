@@ -1,0 +1,98 @@
+Line 664 imports the cars.csv file (A CSV file means a comma-separated file; you can check that it actually is a comma-separated by opening 'cars.csv'; a CSV file is like an Excel file, but platform-independent)
+
+
+
+
+Line 665 declares two variables:
+
+'keyword': Stores the customer's search query (Remember that only customers use the searchCar() function, or the search feature)
+
+'line': Stores a line (a row) of information from 'cars.csv'
+
+
+Line 666 declares a vector of integers (that's want the <int> is for): A vector is like a dynamic array but it's more intuitive and much, much simpler to use; besides it considerably shortens the lines of code we'd have to write if we used dynamic arrays, which are manually assigned and deleted (that'd be a lot of work and code). One cool feature of vectors is that they have a member function called push_back() that adds elements to the back/end of vectors whenever we want to.
+
+
+
+
+Line 667 initializes a count for the amount of searches the program was able to finds results for. You'll see that we'll display this count under the 'No.' column, which Line 5 handles.
+
+
+
+
+Line 5-6 (Line 669-70 in the code) prompt the customer to enter a search query.
+
+
+
+
+Line 671 gets rid of newlines ('\n') that might accidentally be entered by the user. This is important because getline() (which is right below), in its default mode, stops taking inputs when it encounters a newline. The nasty-looking piece of code inside cin.ignore() just 'scans' the whole line on which the user is entering the input for a character, which in our case is the newline escape character, '\n'. And the 'limits' library offers us this whole functionality.
+
+
+
+
+Line 672 gets input from cin and stores the query into 'keyword'.
+
+
+
+
+The range-for loop below changes every character in 'keyword' (which is, remember, the user's search query) to lower case. That's why we're using a reference, so we can access the characters in 'keyword'. This makes searching flexible so that the customer doesn't have to worry about entering the wrong punctuation.
+
+
+
+
+Line 678 is pretty obvious.
+
+
+
+
+Line 679 prints an output in a table format. And the information in the table are going to be left-aligned (that's what 'left' is for). And we're using the setw() function to set the width of a column.
+
+
+
+
+Line 682 skips the header (A header means a row of column names), because the user won't be searching for them, the user searches for either a car name or a brand.
+
+
+
+
+The while loop below starts at the row right under the header.
+
+
+
+
+Line 685 initializes a stringstream variable called 'ss' with 'line' which is a row in the 'cars.csv' file, which basically acts a stream of strings (like cin and cout), and since we can call important functions like getline() on streams, they're pretty useful. And, stringstreams are defined under the 'sstream' library.
+
+
+
+
+Line 686 declares the variables we'll use to store Car ID, Car Name, Car Brand, Price, and Availability of a car.
+
+
+
+
+Line 688-92 captures information before commas from our stream 'ss'. For example getline(ss, name, ',') gets a Car Name before it encounters a comma.
+
+
+
+
+Line 695-96 initialize two variables that are going to store the name and brand of a car, whose every character will be changed to lowercase in the two range-for loops below.
+
+
+
+
+The if condition below does the following:
+
+First of all, string::npos means 'no position'. It has a -1 value.
+
+lowerName.find(keyword) returns an index for the first letter of 'keyword' in lowerName. If that index is not equal to string::npos, we can then be sure that 'keyword' is found in lowerName. .find() returns a no-position if it isn't able to find an index.
+
+If we found 'keyword' in either lowerName or lowerBrand, we're going to display the car (which we do below) ONLY IF it's available (hence avail == "1").
+
+On Line 710, we're the integer version of the Car ID (hence stoi(id)) to the 'foundIDs' vector. stoi() function is defined under the 'string' library.
+
+
+
+
+Line 723-32 offer a cool feature where the customer can rent a car right away from search result.
+⦁	Line 723 prompts the user to enter the number of the row of the car they want to rent. Remember, 'No.' is (from) 'searchCount'. Then in Lines 724-25, we store the choice of the user.
+⦁	The if condition on Line 727 checks if the choice is valid and hands it over to the helper function processRental(), which enables the customer to rent a car from search using a Car ID which it gets from targetID on Line 729.
